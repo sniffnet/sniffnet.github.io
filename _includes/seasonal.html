@@ -10,6 +10,14 @@
   {% if weekday >= 5 or weekday <= 1 %}
     {% include easter.html %}
   {% endif %}
+  {% comment %} Only Easter Sunday takes precedence over April Fools’ Day. {% endcomment %}
+  {% if today == "0401" %}
+    {% unless weekday == 0 and effect == "easter" %}
+      {% assign effect = "april-fools" %}
+      {% assign emoji = "🤡" %}
+      {% assign greeting = "Happy April Fools’ Day!" %}
+    {% endunless %}
+  {% endif %}
 {% elsif today == "0801" %}
   {% assign effect = "birthday" %}
   {% assign emoji = "🎂" %}
