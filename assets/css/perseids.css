@@ -1,0 +1,16 @@
+---
+layout: null
+---
+{% include scatter.css count=6 columns=6 %}
+.seasonal { background: url("../img/seasonal/stars.svg"); }
+.seasonal span {
+  width: clamp(55px, 10vw, 140px);
+  height: 2px;
+  background: linear-gradient(90deg, white, #91ccff88 20%, transparent);
+  animation: meteor 12s linear infinite;
+}
+@keyframes meteor {
+  0% { opacity: 0; transform: rotate(-30deg) translateX(100%); }
+  4% { opacity: .75; }
+  12%, 100% { opacity: 0; transform: rotate(-30deg) translateX(-180%); }
+}

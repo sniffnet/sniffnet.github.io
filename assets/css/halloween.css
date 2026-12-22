@@ -1,0 +1,16 @@
+---
+layout: null
+---
+{% include scatter.css %}
+.seasonal span {
+  width: calc(var(--size) + 8px);
+  animation: haunt calc(var(--speed) * .6) ease-in-out infinite;
+}
+.seasonal span:nth-child(3n+1) { background-image: url("../img/seasonal/pumpkin.svg"); }
+.seasonal span:nth-child(3n+2) { background-image: url("../img/seasonal/bat.svg"); }
+.seasonal span:nth-child(3n) { background-image: url("../img/seasonal/ghost.svg"); }
+@keyframes haunt {
+  0%, 100% { opacity: 0; }
+  45%, 55% { opacity: .55; }
+  100% { transform: translateY(-16px) rotate(10deg); }
+}
