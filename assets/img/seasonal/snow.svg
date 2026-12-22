@@ -1,0 +1,10 @@
+---
+layout: null
+---
+{% assign positions = (4..356) | join: ',' | split: ',' %}
+{% assign sizes = (12..32) | join: ',' | split: ',' %}
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" fill="#f0f2f4">
+  {% for i in (1..12) %}
+    <circle cx="{{ positions | sample }}" cy="{{ positions | sample }}" r="{{ sizes | sample | divided_by: 10.0 }}"/>
+  {% endfor %}
+</svg>

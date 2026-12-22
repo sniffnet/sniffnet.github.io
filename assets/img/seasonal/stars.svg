@@ -1,0 +1,11 @@
+---
+layout: null
+---
+{% assign positions = (7..353) | join: ',' | split: ',' %}
+{% assign sizes = (8..15) | join: ',' | split: ',' %}
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" opacity=".32">
+  {% for i in (1..16) %}
+    <path transform="translate({{ positions | sample }} {{ positions | sample }}) scale({{ sizes | sample | divided_by: 10.0 }})"
+          fill="{% cycle '#f5c76b', '#8299cf', '#f0f2f4' %}" d="M0 -4L1 -1L3 0L1 1L0 4L-1 1L-3 0L-1 -1Z"/>
+  {% endfor %}
+</svg>

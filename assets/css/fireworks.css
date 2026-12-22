@@ -1,0 +1,28 @@
+---
+layout: null
+---
+{% include scatter.css count=6 columns=6 %}
+.seasonal { background: url("../img/seasonal/stars.svg"); }
+.seasonal span {
+  width: auto;
+  translate: none;
+  height: 40%;
+  top: calc(20% + var(--y) * .65);
+  aspect-ratio: 1;
+  mask: url("../img/seasonal/burst.svg") center / contain no-repeat;
+  animation: burst 7s ease-out infinite;
+}
+
+.seasonal span:nth-child(3n+1) { background: #f5c76b; }
+.seasonal span:nth-child(3n+2) { background: #8299cf; }
+.seasonal span:nth-child(3n) { background: #f0f2f4; }
+@media (max-width: 575px) {
+  .seasonal span:nth-child(3), .seasonal span:nth-child(4) { display: none; }
+}
+.seasonal span:nth-child(3n) { animation-duration: 5s; }
+
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(.08); opacity: 0; }
+  22% { opacity: .55; }
+  72%, 100% { transform: translate(-50%, -45%) scale(1); opacity: 0; }
+}

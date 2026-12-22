@@ -1,0 +1,29 @@
+---
+layout: null
+---
+{% include seasonal.css %}
+
+.seasonal::before,
+.seasonal::after {
+  content: "";
+  position: absolute;
+  inset: -360px -24px 0;
+  background: url("../img/seasonal/snow.svg");
+  background-position-x: random(0px, 360px);
+  opacity: 0.35;
+  animation: snowfall 16s linear infinite;
+}
+
+.seasonal::after {
+  background-size: 270px 270px;
+  background-position: 130px 70px;
+  opacity: 0.22;
+  animation-duration: 22s;
+  --fall: 270px;
+  --drift: -20px;
+}
+
+@keyframes snowfall {
+  50% { transform: translate(var(--drift, 20px), calc(var(--fall, 360px) / 2)); }
+  100% { transform: translateY(var(--fall, 360px)); }
+}
