@@ -17,10 +17,10 @@ common-js:
   {% include nav.html %}
 
   <div class="site-content{% if page.body-class %} {{ page.body-class }}-content{% endif %}" style="background-color: #0f1e3c; padding-bottom: 3.125rem;">
-    {% if effect %}
+    {% if seasonal_effect %}
       <div class="seasonal" aria-hidden="true">
-        {% for i in (1..particles) %}<span></span>{% endfor %}
-        {% if effect == "fireworks" %}
+        {% for i in (1..seasonal_particles) %}<span></span>{% endfor %}
+        {% if seasonal_effect == "fireworks" %}
           {% for tile in (1..4) %}
             <div class="stars">{% for star in (1..24) %}<i></i>{% endfor %}</div>
           {% endfor %}

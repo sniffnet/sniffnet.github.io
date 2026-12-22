@@ -1,46 +1,46 @@
-{% assign today = site.time | date: "%m%d" %}
-{% assign effect = nil %}
-{% assign particles = 30 %}
-{% if today >= "0213" and today <= "0214" %}
-  {% assign effect = "hearts" %}
-  {% assign emoji = "💕" %}
-  {% assign greeting = "Love is in the packets!" %}
-{% elsif today >= "0320" and today <= "0426" %}
-  {% assign weekday = site.time | date: "%w" | plus: 0 %}
-  {% if weekday >= 5 or weekday <= 1 %}
+{% assign seasonal_today = site.time | date: "%m%d" %}
+{% assign seasonal_effect = nil %}
+{% assign seasonal_particles = 30 %}
+{% if seasonal_today >= "0213" and seasonal_today <= "0214" %}
+  {% assign seasonal_effect = "hearts" %}
+  {% assign seasonal_emoji = "💕" %}
+  {% assign seasonal_greeting = "Love is in the packets!" %}
+{% elsif seasonal_today >= "0320" and seasonal_today <= "0426" %}
+  {% assign seasonal_weekday = site.time | date: "%w" | plus: 0 %}
+  {% if seasonal_weekday >= 5 or seasonal_weekday <= 1 %}
     {% include easter.html %}
   {% endif %}
   {% comment %} Only Easter Sunday takes precedence over April Fools’ Day. {% endcomment %}
-  {% if today == "0401" %}
-    {% unless weekday == 0 and effect == "easter" %}
-      {% assign effect = "april-fools" %}
-      {% assign emoji = "🤡" %}
-      {% assign greeting = "Trust no packet today!" %}
+  {% if seasonal_today == "0401" %}
+    {% unless seasonal_weekday == 0 and seasonal_effect == "easter" %}
+      {% assign seasonal_effect = "april-fools" %}
+      {% assign seasonal_emoji = "🤡" %}
+      {% assign seasonal_greeting = "Trust no packet today!" %}
     {% endunless %}
   {% endif %}
-{% elsif today == "0801" %}
-  {% assign effect = "birthday" %}
-  {% assign emoji = "🎂" %}
-  {% assign greeting = "Happy birthday, Sniffnet!" %}
-{% elsif today >= "1028" and today <= "1101" %}
-  {% assign effect = "halloween" %}
-  {% assign emoji = "🎃" %}
-  {% assign greeting = "Spooky packets detected!" %}
-{% elsif today == "1119" %}
-  {% assign effect = "birthday" %}
-  {% assign emoji = "🎂" %}
-  {% assign greeting = "Happy birthday, Giuliano!" %}
-{% elsif today >= "1208" and today <= "1230" %}
-  {% assign effect = "snow" %}
-  {% assign emoji = "❄️" %}
-  {% assign greeting = "Happy holidays from Sniffnet!" %}
-  {% assign particles = 0 %}
-{% elsif today == "1231" or today <= "0106" %}
-  {% assign effect = "fireworks" %}
-  {% assign emoji = "🎆" %}
-  {% assign greeting = "New year, new packets!" %}
-  {% assign particles = 6 %}
+{% elsif seasonal_today == "0801" %}
+  {% assign seasonal_effect = "birthday" %}
+  {% assign seasonal_emoji = "🎂" %}
+  {% assign seasonal_greeting = "Happy birthday, Sniffnet!" %}
+{% elsif seasonal_today >= "1028" and seasonal_today <= "1101" %}
+  {% assign seasonal_effect = "halloween" %}
+  {% assign seasonal_emoji = "🎃" %}
+  {% assign seasonal_greeting = "Spooky packets detected!" %}
+{% elsif seasonal_today == "1119" %}
+  {% assign seasonal_effect = "birthday" %}
+  {% assign seasonal_emoji = "🎂" %}
+  {% assign seasonal_greeting = "Happy birthday, Giuliano!" %}
+{% elsif seasonal_today >= "1208" and seasonal_today <= "1230" %}
+  {% assign seasonal_effect = "snow" %}
+  {% assign seasonal_emoji = "❄️" %}
+  {% assign seasonal_greeting = "Happy holidays from Sniffnet!" %}
+  {% assign seasonal_particles = 0 %}
+{% elsif seasonal_today == "1231" or seasonal_today <= "0106" %}
+  {% assign seasonal_effect = "fireworks" %}
+  {% assign seasonal_emoji = "🎆" %}
+  {% assign seasonal_greeting = "New year, new packets!" %}
+  {% assign seasonal_particles = 6 %}
 {% endif %}
-{% if effect %}
-  <link rel="stylesheet" media="screen and (prefers-reduced-motion: no-preference)" href="{{ '/assets/css/' | append: effect | append: '.css' | relative_url }}">
+{% if seasonal_effect %}
+  <link rel="stylesheet" media="screen and (prefers-reduced-motion: no-preference)" href="{{ '/assets/css/' | append: seasonal_effect | append: '.css' | relative_url }}">
 {% endif %}
