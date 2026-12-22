@@ -565,8 +565,12 @@ footer .seasonal-greeting {
 }
 
 footer .seasonal-greeting > span {
+  display: inline-block;
+  margin: -.25rem 0;
+  padding: .25rem .625rem;
+  border-radius: 999px;
   background: {{ site.footer-col }};
-  box-shadow: 0 0 1rem .5rem {{ site.footer-col }};
+  box-shadow: 0 0 1.125rem .625rem {{ site.footer-col }};
 }
 
 @media (min-width: 768px) {
