@@ -2,7 +2,39 @@
 layout: null
 ---
 {% include scatter.css count=6 columns=6 %}
-.seasonal { background: url("../img/seasonal/stars.svg"); }
+{% include tiles.css %}
+.seasonal { display: flex; }
+.seasonal .stars {
+  position: relative;
+  flex: 0 0 var(--tile-width);
+  height: 100%;
+  z-index: -1;
+}
+.seasonal .stars i {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 3 / 4;
+  clip-path: polygon(50% 0, 67% 38%, 100% 50%, 67% 62%, 50% 100%, 33% 62%, 0 50%, 33% 38%);
+  animation: twinkle var(--duration) ease-in-out infinite;
+}
+{% assign positions = (4..96) | join: ',' | split: ',' %}
+{% assign sizes = (48..90) | join: ',' | split: ',' %}
+{% assign durations = (3..6) | join: ',' | split: ',' %}
+{% for i in (1..24) %}
+.seasonal .stars i:nth-child({{ i }}) {
+  left: {{ positions | sample }}%;
+  top: {{ positions | sample }}%;
+  width: {{ sizes | sample | divided_by: 10.0 }}px;
+  background: {% cycle '#f5c76b', '#8299cf', '#f0f2f4' %};
+  --duration: {{ durations | sample }}s;
+  animation-delay: -{{ positions | sample | divided_by: 10.0 }}s;
+}
+{% endfor %}
+@keyframes twinkle {
+  0%, 100% { opacity: .064; transform: scale(.8); }
+  50% { opacity: .32; transform: scale(1.25); }
+}
+
 .seasonal span {
   width: auto;
   translate: none;

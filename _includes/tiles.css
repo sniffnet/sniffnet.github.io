@@ -1,0 +1,8 @@
+/* Fit whole background tiles across the seasonal area. */
+.seasonal { --tile-width: 25%; }
+@media (max-width: 1199px) {
+  .seasonal { --tile-width: 50%; }
+}
+@media (max-width: 575px) {
+  .seasonal { --tile-width: 100%; }
+}

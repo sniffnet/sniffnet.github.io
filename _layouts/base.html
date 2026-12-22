@@ -20,6 +20,11 @@ common-js:
     {% if effect %}
       <div class="seasonal" aria-hidden="true">
         {% for i in (1..particles) %}<span></span>{% endfor %}
+        {% if effect == "fireworks" %}
+          {% for tile in (1..4) %}
+            <div class="stars">{% for star in (1..24) %}<i></i>{% endfor %}</div>
+          {% endfor %}
+        {% endif %}
       </div>
     {% endif %}
     {{ content }}
