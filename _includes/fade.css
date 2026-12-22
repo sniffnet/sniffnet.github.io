@@ -1,0 +1,10 @@
+{% include scatter.css %}
+.seasonal span {
+  width: calc(var(--size) + 8px);
+  animation: seasonal-fade calc(var(--speed) * .6) ease-in-out infinite;
+}
+@keyframes seasonal-fade {
+  0%, 100% { opacity: 0; }
+  45%, 55% { opacity: .55; }
+  100% { transform: translateY(-16px) rotate(10deg); }
+}

@@ -1,0 +1,32 @@
+{% include seasonal.css %}
+/* Shuffle the heights independently in each row of horizontal slots. */
+{% assign columns = include.columns | default: 10 %}
+{% assign count = include.count | default: 30 %}
+{% assign jitter = (1..8) | join: ',' | split: ',' %}
+{% assign rows = (0..9) | join: ',' | split: ',' %}
+{% assign sizes = (12..20) | join: ',' | split: ',' %}
+{% assign speeds = (10..19) | join: ',' | split: ',' %}
+{% for i in (1..count) %}
+{% assign col = forloop.index0 | modulo: columns %}
+{% if col == 0 %}{% assign shuffled = rows | sample: 10 %}{% endif %}
+{% assign slot = col | times: 10 %}
+{% assign offset = jitter | sample %}
+.seasonal span:nth-child({{ i }}) {
+  left: {{ jitter | sample | plus: slot | times: 10.0 | divided_by: columns | round: 1 }}%;
+  --y: {{ shuffled[col] | times: 8 | plus: offset }}%;
+  --size: {{ sizes | sample }}px;
+  --speed: {{ speeds | sample }}s;
+  animation-delay: -{{ shuffled[col] | plus: 1 }}s;
+}
+{% endfor %}
+.seasonal span {
+  position: absolute;
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background-size: contain;
+}
+@media (max-width: 575px) {
+  .seasonal span:nth-child(n+11) { display: none; }
+}

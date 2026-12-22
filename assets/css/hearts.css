@@ -1,0 +1,9 @@
+---
+layout: null
+---
+{% include drift.css %}
+.seasonal span {
+  background-image: url("../img/seasonal/hearts.svg");
+  opacity: .42;
+  animation-direction: reverse;
+}

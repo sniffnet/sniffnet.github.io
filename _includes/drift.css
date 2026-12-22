@@ -1,0 +1,11 @@
+{% include scatter.css %}
+.seasonal span {
+  top: -20px;
+  animation: drift var(--speed) linear infinite;
+}
+.seasonal span:nth-child(even) { --sway: -24px; }
+@keyframes drift {
+  0% { transform: rotate(-25deg); }
+  50% { transform: translate(var(--sway, 24px), calc(var(--height) / 2)) rotate(45deg); }
+  100% { transform: translateY(calc(var(--height) + 20px)) rotate(-15deg); }
+}

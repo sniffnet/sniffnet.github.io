@@ -1,0 +1,46 @@
+{% assign seasonal_today = site.time | date: "%m%d" %}
+{% assign seasonal_effect = nil %}
+{% assign seasonal_particles = 30 %}
+{% if seasonal_today >= "0213" and seasonal_today <= "0214" %}
+  {% assign seasonal_effect = "hearts" %}
+  {% assign seasonal_emoji = "💕" %}
+  {% assign seasonal_greeting = "Love is in the packets!" %}
+{% elsif seasonal_today >= "0320" and seasonal_today <= "0426" %}
+  {% assign seasonal_weekday = site.time | date: "%w" | plus: 0 %}
+  {% if seasonal_weekday >= 5 or seasonal_weekday <= 1 %}
+    {% include easter.html %}
+  {% endif %}
+  {% comment %} Only Easter Sunday takes precedence over April Fools’ Day. {% endcomment %}
+  {% if seasonal_today == "0401" %}
+    {% unless seasonal_weekday == 0 and seasonal_effect == "easter" %}
+      {% assign seasonal_effect = "april-fools" %}
+      {% assign seasonal_emoji = "🤡" %}
+      {% assign seasonal_greeting = "Trust no packet today!" %}
+    {% endunless %}
+  {% endif %}
+{% elsif seasonal_today == "0801" %}
+  {% assign seasonal_effect = "birthday" %}
+  {% assign seasonal_emoji = "🎂" %}
+  {% assign seasonal_greeting = "Happy birthday, Sniffnet!" %}
+{% elsif seasonal_today >= "1028" and seasonal_today <= "1101" %}
+  {% assign seasonal_effect = "halloween" %}
+  {% assign seasonal_emoji = "🎃" %}
+  {% assign seasonal_greeting = "Spooky packets detected!" %}
+{% elsif seasonal_today == "1119" %}
+  {% assign seasonal_effect = "birthday" %}
+  {% assign seasonal_emoji = "🎂" %}
+  {% assign seasonal_greeting = "Happy birthday, Giuliano!" %}
+{% elsif seasonal_today >= "1208" and seasonal_today <= "1230" %}
+  {% assign seasonal_effect = "snow" %}
+  {% assign seasonal_emoji = "❄️" %}
+  {% assign seasonal_greeting = "Happy holidays from Sniffnet!" %}
+  {% assign seasonal_particles = 0 %}
+{% elsif seasonal_today == "1231" or seasonal_today <= "0106" %}
+  {% assign seasonal_effect = "fireworks" %}
+  {% assign seasonal_emoji = "🎆" %}
+  {% assign seasonal_greeting = "New year, new packets!" %}
+  {% assign seasonal_particles = 6 %}
+{% endif %}
+{% if seasonal_effect %}
+  <link rel="stylesheet" media="screen and (prefers-reduced-motion: no-preference)" href="{{ '/assets/css/' | append: seasonal_effect | append: '.css' | relative_url }}">
+{% endif %}

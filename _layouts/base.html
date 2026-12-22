@@ -16,7 +16,10 @@ common-js:
 
   {% include nav.html %}
 
-  <div class="site-content{% if page.body-class %} {{ page.body-class }}-content{% endif %}" style="background-color: #0f1e3c; padding-bottom: 3.125rem;"> {{ content }} </div>
+  <div class="site-content{% if page.body-class %} {{ page.body-class }}-content{% endif %}" style="background-color: #0f1e3c; padding-bottom: 3.125rem;">
+    {% include seasonal-background.html %}
+    {{ content }}
+  </div>
 
   {% include footer.html %}
 

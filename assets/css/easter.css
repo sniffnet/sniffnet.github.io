@@ -1,0 +1,16 @@
+---
+layout: null
+---
+{% include drift.css %}
+.seasonal span {
+  width: calc(var(--size) * .78);
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 48% 48% / 62% 62% 38% 38%;
+  background:
+    radial-gradient(circle, #fff 1px, transparent 1.3px) center / 5px 100% repeat-x,
+    linear-gradient(transparent 28%, #fff 28% 35%, transparent 35% 65%, #fff 65% 72%, transparent 72%),
+    #ff90bd;
+  opacity: .55;
+}
+.seasonal span:nth-child(3n + 2) { background-color: #69e5cf; }
+.seasonal span:nth-child(3n) { background-color: #ffd269; }

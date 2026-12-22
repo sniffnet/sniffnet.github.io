@@ -1,0 +1,7 @@
+---
+layout: null
+---
+{% include fade.css %}
+.seasonal span:nth-child(3n+1) { background-image: url("../img/seasonal/pumpkin.svg"); }
+.seasonal span:nth-child(3n+2) { background-image: url("../img/seasonal/bat.svg"); }
+.seasonal span:nth-child(3n) { background-image: url("../img/seasonal/ghost.svg"); }

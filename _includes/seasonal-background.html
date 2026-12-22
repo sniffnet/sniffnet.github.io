@@ -1,0 +1,10 @@
+{% if seasonal_effect %}
+  <div class="seasonal" aria-hidden="true">
+    {% for i in (1..seasonal_particles) %}<span></span>{% endfor %}
+    {% if seasonal_effect == "fireworks" %}
+      {% for tile in (1..4) %}
+        <div class="stars">{% for star in (1..24) %}<i></i>{% endfor %}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endif %}

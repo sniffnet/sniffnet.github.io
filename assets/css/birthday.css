@@ -1,0 +1,31 @@
+---
+layout: null
+---
+{% include drift.css %}
+.seasonal span {
+  width: calc(var(--size) * .85);
+  aspect-ratio: 2;
+  background: #01c6ff;
+  opacity: .6;
+  animation-name: confetti;
+  animation-duration: calc(var(--speed) * .65);
+}
+.seasonal span:nth-child(3n + 2) { background: #f5c76b; }
+.seasonal span:nth-child(3n) { background: #e58be5; }
+.seasonal span:nth-child(4n) { width: 8px; aspect-ratio: 1; border-radius: 50%; }
+@keyframes confetti {
+  to { transform: translate(var(--sway, 24px), calc(var(--height) + 20px)) rotate(540deg); }
+}
+
+.seasonal span:nth-child(6n + 2) {
+  top: 100%;
+  width: calc(var(--size) + 7px);
+  aspect-ratio: 1 / 2;
+  border-radius: 0;
+  background: url("../img/seasonal/balloon.svg") center / contain no-repeat;
+  animation-name: rise;
+}
+@keyframes rise {
+  50% { transform: translate(-14px, calc(var(--height) / -2)) rotate(-10deg); }
+  to { transform: translateY(calc(-1 * var(--height) - 100%)); }
+}

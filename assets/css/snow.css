@@ -1,0 +1,35 @@
+---
+layout: null
+---
+{% include seasonal.css %}
+{% include tiles.css %}
+
+.seasonal::before,
+.seasonal::after {
+  content: "";
+  position: absolute;
+  inset: -100% 0 0;
+  --fall: 50%;
+  --drift: 1.5%;
+  background: url("../img/seasonal/snow.svg") 0 0 / var(--tile-width) var(--fall);
+  opacity: 0.35;
+  animation: snowfall 16s linear infinite;
+}
+
+.seasonal::after {
+  background-position: 35% 20%;
+  opacity: 0.22;
+  animation-duration: 22s;
+  --fall: calc(100% / 3);
+  --drift: -1.5%;
+}
+
+@media (max-width: 575px) {
+  /* A percentage offset is zero when the tile fills the entire width. */
+  .seasonal::after { background-position-x: 40vw; }
+}
+
+@keyframes snowfall {
+  50% { transform: translate(var(--drift), calc(var(--fall) / 2)); }
+  100% { transform: translateY(var(--fall)); }
+}

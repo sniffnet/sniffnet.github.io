@@ -1,0 +1,32 @@
+{%- comment -%}
+  Gregorian Easter is the first Sunday after the ecclesiastical full moon.
+  Compute its offset from March 21 using Oudin's algorithm (through step i).
+  https://aa.usno.navy.mil/faq/easter
+{%- endcomment -%}
+{%- assign easter_year = site.time | date: "%Y" | plus: 0 -%}
+{%- assign easter_century = easter_year | divided_by: 100 -%}
+{%- assign easter_cycle = easter_year | modulo: 19 -%}
+{%- assign easter_quarters = easter_century | divided_by: 4 -%}
+{%- assign easter_k = easter_century | minus: 17 | divided_by: 25 -%}
+{%- assign easter_correction = easter_century | minus: easter_k | divided_by: 3 -%}
+{%- assign easter_moon = easter_cycle | times: 19 | plus: 15 | plus: easter_century | minus: easter_quarters | minus: easter_correction | modulo: 30 -%}
+{%- if easter_moon == 29 or easter_moon == 28 and easter_cycle > 10 -%}
+  {%- assign easter_moon = easter_moon | minus: 1 -%}
+{%- endif -%}
+
+{%- assign easter_day = site.time | date: "%d" | plus: 0 -%}
+{%- if seasonal_today >= "0401" -%}
+  {%- assign easter_day = easter_day | plus: 31 -%}
+{%- endif -%}
+{%- comment -%} Check the Sunday of this Friday–Monday weekend. {%- endcomment -%}
+{%- if seasonal_weekday >= 5 -%}
+  {%- assign easter_sunday = easter_day | plus: 7 | minus: seasonal_weekday -%}
+{%- else -%}
+  {%- assign easter_sunday = easter_day | minus: seasonal_weekday -%}
+{%- endif -%}
+{%- assign easter_days_since_moon = easter_sunday | minus: 21 | minus: easter_moon -%}
+{%- if easter_days_since_moon >= 1 and easter_days_since_moon <= 7 -%}
+  {%- assign seasonal_effect = "easter" -%}
+  {%- assign seasonal_emoji = "🐣" -%}
+  {%- assign seasonal_greeting = "Happy Easter!" -%}
+{%- endif -%}
