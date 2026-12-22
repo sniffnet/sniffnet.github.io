@@ -1,0 +1,32 @@
+{%- comment -%}
+  Gregorian Easter is the first Sunday after the ecclesiastical full moon.
+  Compute its offset from March 21 using Oudin's algorithm (through step i).
+  https://aa.usno.navy.mil/faq/easter
+{%- endcomment -%}
+{%- assign year = site.time | date: "%Y" | plus: 0 -%}
+{%- assign century = year | divided_by: 100 -%}
+{%- assign cycle = year | modulo: 19 -%}
+{%- assign quarters = century | divided_by: 4 -%}
+{%- assign k = century | minus: 17 | divided_by: 25 -%}
+{%- assign correction = century | minus: k | divided_by: 3 -%}
+{%- assign moon = cycle | times: 19 | plus: 15 | plus: century | minus: quarters | minus: correction | modulo: 30 -%}
+{%- if moon == 29 or moon == 28 and cycle > 10 -%}
+  {%- assign moon = moon | minus: 1 -%}
+{%- endif -%}
+
+{%- assign day = site.time | date: "%d" | plus: 0 -%}
+{%- if today >= "0401" -%}
+  {%- assign day = day | plus: 31 -%}
+{%- endif -%}
+{%- comment -%} Check the Sunday of this Friday–Monday weekend. {%- endcomment -%}
+{%- if weekday >= 5 -%}
+  {%- assign sunday = day | plus: 7 | minus: weekday -%}
+{%- else -%}
+  {%- assign sunday = day | minus: weekday -%}
+{%- endif -%}
+{%- assign days_since_moon = sunday | minus: 21 | minus: moon -%}
+{%- if days_since_moon >= 1 and days_since_moon <= 7 -%}
+  {%- assign effect = "easter" -%}
+  {%- assign emoji = "🐣" -%}
+  {%- assign greeting = "Happy Easter!" -%}
+{%- endif -%}

@@ -5,6 +5,11 @@
   {% assign effect = "hearts" %}
   {% assign emoji = "💕" %}
   {% assign greeting = "Happy Valentine’s Day!" %}
+{% elsif today >= "0320" and today <= "0426" %}
+  {% assign weekday = site.time | date: "%w" | plus: 0 %}
+  {% if weekday >= 5 or weekday <= 1 %}
+    {% include easter.html %}
+  {% endif %}
 {% elsif today == "0801" %}
   {% assign effect = "birthday" %}
   {% assign emoji = "🎂" %}
