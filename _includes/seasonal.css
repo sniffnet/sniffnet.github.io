@@ -7,9 +7,20 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+}
+.site-content > .seasonal {
   -webkit-mask-image: linear-gradient(black 30%, transparent);
   mask-image: linear-gradient(black 30%, transparent);
 }
 @media (min-width: 1200px) {
   .seasonal { top: 5.625rem; --height: 400px; }
 }
+footer .seasonal {
+  /* Match the greeting line and the footer's existing spacing on both sides. */
+  inset: -35px 0;
+  height: auto;
+  --height: calc(1.5em + 70px);
+}
+/* Keep half the particles across the full width, with both sway directions. */
+footer .seasonal span:nth-child(4n+2),
+footer .seasonal span:nth-child(4n+3) { display: none; }

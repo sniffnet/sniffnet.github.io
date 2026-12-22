@@ -17,6 +17,7 @@ layout: null
   clip-path: polygon(50% 0, 67% 38%, 100% 50%, 67% 62%, 50% 100%, 33% 62%, 0 50%, 33% 38%);
   animation: twinkle var(--duration) ease-in-out infinite;
 }
+footer .stars i:nth-child(even) { display: none; }
 {% assign positions = (4..96) | join: ',' | split: ',' %}
 {% assign offsets = (3..7) | join: ',' | split: ',' %}
 {% assign sizes = (48..90) | join: ',' | split: ',' %}

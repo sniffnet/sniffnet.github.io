@@ -558,6 +558,17 @@ footer .copyright {
   color: #888888;
 }
 
+footer .seasonal-greeting {
+  position: relative;
+  isolation: isolate;
+  color: {{ site.text-col }};
+}
+
+footer .seasonal-greeting > span {
+  background: {{ site.footer-col }};
+  box-shadow: 0 0 1rem .5rem {{ site.footer-col }};
+}
+
 @media (min-width: 768px) {
   footer {
     padding: 3.125rem 0;

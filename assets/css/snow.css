@@ -24,6 +24,10 @@ layout: null
   --drift: -1.5%;
 }
 
+/* One layer with 1.25 visible tiles instead of 2.5 across both layers. */
+footer .seasonal::before { --fall: 40%; }
+footer .seasonal::after { display: none; }
+
 @media (max-width: 575px) {
   /* A percentage offset is zero when the tile fills the entire width. */
   .seasonal::after { background-position-x: 40vw; }
