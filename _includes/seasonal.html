@@ -3,26 +3,46 @@
 {% assign particles = 30 %}
 {% if today >= "0213" and today <= "0214" %}
   {% assign effect = "hearts" %}
+  {% assign emoji = "💕" %}
+  {% assign greeting = "Happy Valentine’s Day!" %}
 {% elsif today >= "0321" and today <= "0331" %}
   {% assign effect = "spring" %}
+  {% assign emoji = "🌿" %}
+  {% assign greeting = "Welcome, spring!" %}
 {% elsif today >= "0621" and today <= "0630" %}
   {% assign effect = "summer" %}
+  {% assign emoji = "☀️" %}
+  {% assign greeting = "Welcome, summer!" %}
 {% elsif today == "0801" %}
   {% assign effect = "birthday" %}
+  {% assign emoji = "🎂" %}
+  {% assign greeting = "Happy birthday, Sniffnet!" %}
 {% elsif today >= "0810" and today <= "0813" %}
   {% assign effect = "perseids" %}
+  {% assign emoji = "🌠" %}
+  {% assign greeting = "Make a wish on the Perseids!" %}
   {% assign particles = 6 %}
 {% elsif today >= "0922" and today <= "0930" %}
   {% assign effect = "leaves" %}
+  {% assign emoji = "🍁" %}
+  {% assign greeting = "Welcome, autumn!" %}
 {% elsif today >= "1028" and today <= "1101" %}
   {% assign effect = "halloween" %}
+  {% assign emoji = "🎃" %}
+  {% assign greeting = "Happy Halloween!" %}
 {% elsif today == "1119" %}
   {% assign effect = "birthday" %}
+  {% assign emoji = "🎂" %}
+  {% assign greeting = "Happy birthday, Giuliano!" %}
 {% elsif today >= "1208" and today <= "1230" %}
   {% assign effect = "snow" %}
+  {% assign emoji = "❄️" %}
+  {% assign greeting = "Happy holidays from Sniffnet!" %}
   {% assign particles = 0 %}
 {% elsif today == "1231" or today <= "0106" %}
   {% assign effect = "fireworks" %}
+  {% assign emoji = "🎆" %}
+  {% assign greeting = "Happy New Year from Sniffnet!" %}
   {% assign particles = 6 %}
 {% endif %}
 {% if effect %}

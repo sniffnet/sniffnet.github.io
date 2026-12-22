@@ -43,6 +43,10 @@
           <li><a class="copyright" target="_blank" rel="noopener" href="https://github.com/GyulyVGC/sniffnet/blob/main/SECURITY.md">Security policy</a></li>
           <li><a class="copyright" target="_blank" rel="noopener" href="https://github.com/GyulyVGC/sniffnet/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></li>
         </ul>
+        {% if greeting %}
+          <hr class="footer">
+          <div class="copyright mb-0"><span aria-hidden="true">{{ emoji }}</span> {{ greeting }}</div>
+        {% endif %}
       </div>
     </div>
   </div>
