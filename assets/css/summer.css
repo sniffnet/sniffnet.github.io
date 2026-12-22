@@ -1,0 +1,29 @@
+---
+layout: null
+---
+{% include scatter.css %}
+.seasonal span {
+  border-radius: 50%;
+  border: 1px solid #6be4ff96;
+  background:
+    radial-gradient(circle at 30% 25%, #f0fffedd 6%, transparent 11%),
+    radial-gradient(circle at 38% 30%, transparent 45%, #38c0ff70 90%);
+  animation: bubbles calc(var(--speed) * .48) ease-in-out infinite alternate;
+}
+@keyframes bubbles {
+  from { transform: translate(-6px, 24px); opacity: .35; }
+  to { transform: translate(6px, -20px); opacity: .8; }
+}
+
+.seasonal span:nth-child(even) {
+  width: calc(var(--size) + 7px);
+  border: 0;
+  border-radius: 0;
+  background: url("../img/seasonal/shell.svg") center / contain no-repeat;
+  animation-name: bob;
+}
+.seasonal span:nth-child(4n) { background-image: url("../img/seasonal/starfish.svg"); }
+@keyframes bob {
+  from { transform: translateY(8px) rotate(-20deg); opacity: .4; }
+  to { transform: translateY(-8px) rotate(15deg); opacity: .65; }
+}

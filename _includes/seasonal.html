@@ -1,7 +1,13 @@
 {% assign today = site.time | date: "%m%d" %}
 {% assign effect = nil %}
 {% assign particles = 30 %}
-{% if today >= "1208" and today <= "1230" %}
+{% if today >= "0321" and today <= "0331" %}
+  {% assign effect = "spring" %}
+{% elsif today >= "0621" and today <= "0630" %}
+  {% assign effect = "summer" %}
+{% elsif today >= "0922" and today <= "0930" %}
+  {% assign effect = "leaves" %}
+{% elsif today >= "1208" and today <= "1230" %}
   {% assign effect = "snow" %}
   {% assign particles = 0 %}
 {% elsif today == "1231" or today <= "0106" %}

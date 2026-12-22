@@ -1,0 +1,5 @@
+---
+layout: null
+---
+{% include drift.css %}
+.seasonal span { background-image: url("../img/seasonal/leaves.svg"); opacity: .42; }
