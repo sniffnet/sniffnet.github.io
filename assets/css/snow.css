@@ -24,6 +24,11 @@ layout: null
   --drift: -1.5%;
 }
 
+@media (max-width: 575px) {
+  /* A percentage offset is zero when the tile fills the entire width. */
+  .seasonal::after { background-position-x: 40vw; }
+}
+
 @keyframes snowfall {
   50% { transform: translate(var(--drift), calc(var(--fall) / 2)); }
   100% { transform: translateY(var(--fall)); }
