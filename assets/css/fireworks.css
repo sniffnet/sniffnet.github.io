@@ -12,11 +12,11 @@ layout: null
 }
 /* Skip entirely offscreen star tiles. */
 {% for tile in (1..3) %}
-@media (max-width: {{ tile | times: 600 }}px) {
+@media (max-width: {{ tile | times: 500 }}px) {
   .site-content .stars:nth-of-type(n+{{ tile | plus: 1 }}) { display: none; }
 }
 {% endfor %}
-@media (max-width: 492px) {
+@media (max-width: 415px) {
   footer .stars:nth-of-type(2) { display: none; }
 }
 .seasonal .stars i {
