@@ -25,7 +25,10 @@ layout: null
 }
 
 /* One layer with 1.25 visible tiles instead of 2.5 across both layers. */
-footer .seasonal::before { --fall: 40%; }
+footer .seasonal::before {
+  --fall: 40%;
+  animation-duration: 4s;
+}
 footer .seasonal::after { display: none; }
 
 @media (max-width: 575px) {

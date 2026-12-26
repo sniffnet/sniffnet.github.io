@@ -2,7 +2,7 @@
 .seasonal {
   position: absolute;
   inset: 3.125rem 0 auto;
-  --height: 200px;
+  --height: 300px;
   height: var(--height);
   z-index: -1;
   overflow: hidden;
@@ -13,7 +13,7 @@
   mask-image: linear-gradient(black 30%, transparent);
 }
 @media (min-width: 1200px) {
-  .seasonal { top: 5.625rem; --height: 400px; }
+  .seasonal { top: 5.625rem; }
 }
 footer .seasonal {
   /* Match the greeting line and the footer's existing spacing on both sides. */

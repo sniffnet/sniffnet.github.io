@@ -25,6 +25,8 @@ layout: null
   background: url("../img/seasonal/balloon.svg") center / contain no-repeat;
   animation-name: rise;
 }
+/* Rising balloons also travel their own height. */
+footer .seasonal span:nth-child(6n + 2) { --time-scale: .4; }
 @keyframes rise {
   50% { transform: translate(-14px, calc(var(--height) / -2)) rotate(-10deg); }
   to { transform: translateY(calc(-1 * var(--height) - 100%)); }

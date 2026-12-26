@@ -1,4 +1,6 @@
 {% include scatter.css %}
+/* Footer particles travel about 113px instead of 320px. Scale delays too to keep their starting positions. */
+footer .seasonal span { --time-scale: .35; }
 .seasonal span {
   top: -20px;
   animation: drift var(--speed) linear infinite;

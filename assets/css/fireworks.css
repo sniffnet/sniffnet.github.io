@@ -41,7 +41,7 @@ footer .stars i:nth-child(even) { display: none; }
 .seasonal span {
   width: auto;
   translate: none;
-  height: 40%;
+  height: 120px;
   top: calc(20% + var(--y) * .65);
   aspect-ratio: 1;
   -webkit-mask: url("../img/seasonal/burst.svg") center / contain no-repeat;

@@ -15,8 +15,8 @@
   left: {{ jitter | sample | plus: slot | times: 10.0 | divided_by: columns | round: 1 }}%;
   --y: {{ shuffled[col] | times: 8 | plus: offset }}%;
   --size: {{ sizes | sample }}px;
-  --speed: {{ speeds | sample }}s;
-  animation-delay: -{{ shuffled[col] | plus: 1 }}s;
+  --speed: calc({{ speeds | sample }}s * var(--time-scale, 1));
+  animation-delay: calc(-{{ shuffled[col] | plus: 1 }}s * var(--time-scale, 1));
 }
 {% endfor %}
 .seasonal span {
