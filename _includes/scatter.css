@@ -1,18 +1,26 @@
 {% include seasonal.css %}
-/* Shuffle the heights independently in each row of horizontal slots. */
-{% assign columns = include.columns | default: 10 %}
-{% assign count = include.count | default: 30 %}
+/* Five particles or one burst per 200px. The footer has 30px of gutters and tops out near 770px. */
+{% assign step = include.step | default: 5 %}
+{% assign count = step | times: 10 %}
+{% include slots.css area=".site-content > .seasonal" groups=10 step=step width=200 margin=0 %}
+{% if step == 1 %}
+{% include slots.css area="footer .seasonal" groups=3 step=1 width=308 margin=30 %}
+{% else %}
+{% include slots.css area="footer .seasonal" groups=5 step=2.5 width=154 margin=30 %}
+{% endif %}
+
+/* Shuffle vertical positions in groups of ten. */
 {% assign jitter = (1..8) | join: ',' | split: ',' %}
 {% assign rows = (0..9) | join: ',' | split: ',' %}
 {% assign sizes = (12..20) | join: ',' | split: ',' %}
 {% assign speeds = (10..19) | join: ',' | split: ',' %}
 {% for i in (1..count) %}
-{% assign col = forloop.index0 | modulo: columns %}
+{% assign col = forloop.index0 | modulo: 10 %}
 {% if col == 0 %}{% assign shuffled = rows | sample: 10 %}{% endif %}
-{% assign slot = col | times: 10 %}
 {% assign offset = jitter | sample %}
+{% assign slot = forloop.index0 | times: 10 %}
 .seasonal span:nth-child({{ i }}) {
-  left: {{ jitter | sample | plus: slot | times: 10.0 | divided_by: columns | round: 1 }}%;
+  left: calc({{ jitter | sample | plus: slot | times: 10 }}% / var(--slots));
   --y: {{ shuffled[col] | times: 8 | plus: offset }}%;
   --size: {{ sizes | sample }}px;
   --speed: calc({{ speeds | sample }}s * var(--time-scale, 1));
@@ -26,7 +34,4 @@
   aspect-ratio: 1;
   translate: -50% 0;
   background-size: contain;
-}
-@media (max-width: 575px) {
-  .seasonal span:nth-child(n+11) { display: none; }
 }

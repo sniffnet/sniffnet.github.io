@@ -1,6 +1,6 @@
 {% assign seasonal_today = site.time | date: "%m%d" %}
 {% assign seasonal_effect = nil %}
-{% assign seasonal_particles = 30 %}
+{% assign seasonal_particles = 50 %}
 {% if seasonal_today >= "0213" and seasonal_today <= "0214" %}
   {% assign seasonal_effect = "hearts" %}
   {% assign seasonal_emoji = "💕" %}
@@ -39,7 +39,7 @@
   {% assign seasonal_effect = "fireworks" %}
   {% assign seasonal_emoji = "🎆" %}
   {% assign seasonal_greeting = "New year, new packets!" %}
-  {% assign seasonal_particles = 6 %}
+  {% assign seasonal_particles = 10 %}
 {% endif %}
 {% if seasonal_effect %}
   <link rel="stylesheet" media="screen and (prefers-reduced-motion: no-preference)" href="{{ '/assets/css/' | append: seasonal_effect | append: '.css' | relative_url }}">

@@ -21,6 +21,3 @@ footer .seasonal {
   height: auto;
   --height: calc(1.5em + 70px);
 }
-/* Keep half the particles across the full width, with both sway directions. */
-footer .seasonal span:nth-child(4n+2),
-footer .seasonal span:nth-child(4n+3) { display: none; }

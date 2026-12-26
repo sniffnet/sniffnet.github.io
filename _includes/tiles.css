@@ -1,8 +1,3 @@
-/* Fit whole background tiles across the seasonal area. */
-.seasonal { --tile-width: 25%; }
-@media (max-width: 1199px) {
-  .seasonal { --tile-width: 50%; }
-}
-@media (max-width: 575px) {
-  .seasonal { --tile-width: 100%; }
-}
+/* Keep tile spacing steady up to 2000px, then cap the number of repeats. */
+.seasonal { --tile-width: max(600px, 30%); }
+footer .seasonal { --tile-width: 462px; }

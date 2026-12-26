@@ -1,0 +1,11 @@
+/* Add a group at each midpoint, rounding fractional particle counts only at the end. */
+{{ include.area }} { --slots: {{ include.groups | times: include.step | round }}; }
+{% assign last = include.groups | minus: 1 %}
+{% for n in (2..last) reversed %}
+{% assign slots = n | times: include.step | round %}
+{% assign threshold = n | plus: 0.5 | times: include.width | plus: include.margin | round | minus: 1 %}
+@media (max-width: {{ threshold }}px) {
+  {{ include.area }} { --slots: {{ slots }}; }
+  {{ include.area }} span:nth-child(n+{{ slots | plus: 1 }}) { display: none; }
+}
+{% endfor %}

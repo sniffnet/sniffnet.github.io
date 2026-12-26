@@ -30,7 +30,7 @@
         <hr class="footer">
         {% if seasonal_greeting %}
           <div class="copyright seasonal-greeting mb-0">
-            {% include seasonal-background.html %}
+            {% include seasonal-background.html footer=true %}
             <span><span aria-hidden="true">{{ seasonal_emoji }}</span> {{ seasonal_greeting }}</span>
           </div>
           <hr class="footer">
