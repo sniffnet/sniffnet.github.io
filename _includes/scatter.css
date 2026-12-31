@@ -1,12 +1,13 @@
 {% include seasonal.css %}
-/* Five particles or one burst per 200px. The footer has 30px of gutters and tops out near 770px. */
-{% assign step = include.step | default: 5 %}
-{% assign count = step | times: 10 %}
-{% include slots.css area=".site-content > .seasonal" groups=10 step=step width=200 margin=0 %}
-{% if step == 1 %}
-{% include slots.css area="footer .seasonal" groups=3 step=1 width=308 margin=30 %}
+/* Keep the existing minimum counts and allow for 30px of footer gutters. */
+{% if include.step == 1 %}
+{% assign count = 10 %}
+{% include slots.css area=".site-content > .seasonal" min=2 max=count width=200 margin=0 %}
+{% include slots.css area="footer .seasonal" min=2 max=3 width=308 margin=30 %}
 {% else %}
-{% include slots.css area="footer .seasonal" groups=5 step=2.5 width=154 margin=30 %}
+{% assign count = 50 %}
+{% include slots.css area=".site-content > .seasonal" min=10 max=count width=40 margin=0 %}
+{% include slots.css area="footer .seasonal" min=5 max=13 width=61.6 margin=30 %}
 {% endif %}
 
 /* Shuffle vertical positions in groups of ten. */

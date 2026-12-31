@@ -2,7 +2,7 @@
 .seasonal {
   position: absolute;
   inset: 3.125rem 0 auto;
-  --height: 300px;
+  --height: clamp(180px, 50vw, 300px);
   height: var(--height);
   z-index: -1;
   overflow: hidden;

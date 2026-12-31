@@ -71,6 +71,6 @@ footer .stars i:nth-child(even) { display: none; }
 
 @keyframes burst {
   0% { transform: translate(-50%, -50%) scale(.08); opacity: 0; }
-  22% { opacity: .65; }
+  22% { opacity: .8; }
   72%, 100% { transform: translate(-50%, -45%) scale(1); opacity: 0; }
 }
