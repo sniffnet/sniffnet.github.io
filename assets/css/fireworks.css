@@ -27,24 +27,30 @@ layout: null
   animation: twinkle var(--duration) ease-in-out infinite;
 }
 footer .stars i:nth-child(even) { display: none; }
-{% assign positions = (4..96) | join: ',' | split: ',' %}
+{% assign delays = (4..96) | join: ',' | split: ',' %}
 {% assign offsets = (3..7) | join: ',' | split: ',' %}
 {% assign sizes = (48..90) | join: ',' | split: ',' %}
 {% assign durations = (3..6) | join: ',' | split: ',' %}
-{% for i in (1..24) %}
+/* Place one star near the header in each group of six columns. */
+{% assign bands = (0..5) | join: ',' | split: ',' %}
+{% assign jitter = (3..9) | join: ',' | split: ',' %}
+{% for i in (1..36) %}
+{% assign column = forloop.index0 | modulo: 6 %}
+{% if column == 0 %}{% assign shuffled = bands | sample: 6 %}{% endif %}
+{% assign y = jitter | sample %}
 {% assign offset = offsets | sample %}
 .seasonal .stars i:nth-child({{ i }}) {
-  left: {{ forloop.index0 | times: 10 | plus: offset | times: 10.0 | divided_by: 24 | round: 1 }}%;
-  top: {{ positions | sample }}%;
+  left: {{ forloop.index0 | times: 10 | plus: offset | times: 10.0 | divided_by: forloop.length | round: 1 }}%;
+  top: {{ shuffled[column] | times: 17 | plus: y }}%;
   width: {{ sizes | sample | divided_by: 10.0 }}px;
   background: {% cycle '#f5c76b', '#8299cf', '#f0f2f4' %};
   --duration: {{ durations | sample }}s;
-  animation-delay: -{{ positions | sample | divided_by: 10.0 }}s;
+  animation-delay: -{{ delays | sample | divided_by: 10.0 }}s;
 }
 {% endfor %}
 @keyframes twinkle {
-  0%, 100% { opacity: .064; transform: scale(.8); }
-  50% { opacity: .32; transform: scale(1.25); }
+  0%, 100% { opacity: .12; transform: scale(.8); }
+  50% { opacity: .35; transform: scale(1.25); }
 }
 
 .seasonal span {
@@ -65,6 +71,6 @@ footer .stars i:nth-child(even) { display: none; }
 
 @keyframes burst {
   0% { transform: translate(-50%, -50%) scale(.08); opacity: 0; }
-  22% { opacity: .55; }
+  22% { opacity: .65; }
   72%, 100% { transform: translate(-50%, -45%) scale(1); opacity: 0; }
 }
